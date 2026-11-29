@@ -33,6 +33,10 @@
                     {
                         <span class="nav-link">Hello, @User.Identity.Name</span>
 
+                        <a class="nav-link" asp-controller="Profile" asp-action="Index">
+                            My Profile
+                        </a>
+
                         <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                             <button type="submit" class="btn btn-outline-danger">Logout</button>
                         </form>

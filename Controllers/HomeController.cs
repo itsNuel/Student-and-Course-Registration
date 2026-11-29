@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using myproject.Models;
 
 namespace myproject.Controllers;
@@ -7,6 +8,12 @@ namespace myproject.Controllers;
 public class HomeController : Controller
 {
     public IActionResult Index()
+    {
+        return View();
+    }
+
+    [Authorize(Roles = "Admin")]
+    public IActionResult Administration()
     {
         return View();
     }

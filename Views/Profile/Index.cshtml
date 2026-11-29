@@ -1,0 +1,23 @@
+@model myproject.Models.UserAccount
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h1>My Profile</h1>
+
+<div class="card p-3">
+    <h3>Account Information</h3>
+
+    <p><strong>Name:</strong> @Model.FullName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+
+    <hr />
+
+    <h3>Profile Information</h3>
+
+    <p><strong>First Name:</strong> @Model.Profile?.FirstName</p>
+    <p><strong>Last Name:</strong> @Model.Profile?.LastName</p>
+    <p><strong>Bio:</strong> @Model.Profile?.Bio</p>
+</div>

@@ -13,6 +13,13 @@
     </div>
 }
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
 <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
@@ -35,6 +42,12 @@
 
 
     <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
+<div class="my-3">or</div>
+
+<form asp-controller="Account" asp-action="GoogleLogin" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+    <button type="submit" class="btn btn-outline-primary">Sign in with Google</button>
 </form>
 
 <p class="mt-3">
