@@ -18,8 +18,8 @@
         var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     }
     <header class="top-header">
-        <nav class="navbar navbar-expand-sm navbar-light page-nav py-3 px-4">
-            <a class="navbar-brand brand-text me-4 me-lg-5" asp-area="" asp-controller="Home" asp-action="Index">
+        <nav class="navbar navbar-expand-lg navbar-light page-nav py-3 px-4">
+            <a class="navbar-brand brand-text me-lg-5" asp-area="" asp-controller="Home" asp-action="Index">
                 <span class="nav-brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 32 32" focusable="false">
                         <path d="M3 12.5 16 6l13 6.5L16 19 3 12.5Z" />
@@ -30,23 +30,29 @@
                 <span>Student &amp; Course Registration</span>
             </a>
 
-            <div class="nav-links">
-                <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
-                   aria-current="@(currentController == "Home" && currentAction == "Index" ? "page" : null)"
-                   asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                <a class="nav-link @(currentController == "Student" ? "active" : "")"
-                   aria-current="@(currentController == "Student" ? "page" : null)"
-                   asp-area="" asp-controller="Student" asp-action="Index">Students</a>
-                <a class="nav-link @(currentController == "Courses" ? "active" : "")"
-                   aria-current="@(currentController == "Courses" ? "page" : null)"
-                   asp-area="" asp-controller="Courses" asp-action="Index">Courses</a>
-                <a class="nav-link @(currentController == "Enrollment" ? "active" : "")"
-                   aria-current="@(currentController == "Enrollment" ? "page" : null)"
-                   asp-area="" asp-controller="Enrollment" asp-action="Index">Enrollments</a>
-                <a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")"
-                   aria-current="@(currentController == "Home" && currentAction == "Privacy" ? "page" : null)"
-                   asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <div class="nav-links">
+                    <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+                       aria-current="@(currentController == "Home" && currentAction == "Index" ? "page" : null)"
+                       asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link @(currentController == "Student" ? "active" : "")"
+                       aria-current="@(currentController == "Student" ? "page" : null)"
+                       asp-area="" asp-controller="Student" asp-action="Index">Students</a>
+                    <a class="nav-link @(currentController == "Courses" ? "active" : "")"
+                       aria-current="@(currentController == "Courses" ? "page" : null)"
+                       asp-area="" asp-controller="Courses" asp-action="Index">Courses</a>
+                    <a class="nav-link @(currentController == "Enrollment" ? "active" : "")"
+                       aria-current="@(currentController == "Enrollment" ? "page" : null)"
+                       asp-area="" asp-controller="Enrollment" asp-action="Index">Enrollments</a>
+                    <a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "")"
+                       aria-current="@(currentController == "Home" && currentAction == "Privacy" ? "page" : null)"
+                       asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
 
                 <div class="nav-auth">
                     @if (User.Identity?.IsAuthenticated == true)
@@ -71,8 +77,9 @@
                         </a>
                     }
                 </div>
-            </nav>
-        </header>
+            </div>
+        </nav>
+    </header>
 
         <main class="page-shell @pageClass">
             <div class="container">
